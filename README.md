@@ -14,7 +14,7 @@ lake build
 
 | folder | topic | papers on isitsolved.com |
 |---|---|---|
-| [`beal/`](beal) | Beal's conjecture: reductions, local constraints, explicit-abc reductions, search filter | iis:2611.00198, iis:2611.00217, iis:2611.00222, iis:2611.00287, iis:2611.00299 and later versions |
+| [`beal/`](beal) | Beal's conjecture: reductions, local constraints, explicit-abc reductions, search filter | iis:2611.00198 (v1) to iis:2611.00328 (v6, with Jan Jarosz) |
 
 Every theorem is proved without `sorry`. The only axioms used are Lean's standard ones (`propext`,
 `Classical.choice`, `Quot.sound`). Statements that depend on an unproved hypothesis, such as an explicit form of the
