@@ -15,5 +15,6 @@ Build: `lake exe cache get && lake build` (Lean and Mathlib v4.33.1).
 | `BealSieve.lean` | Soundness of the residue filter of the search program; reduction of each order of (3,4,p) to a Mordell curve Y² = X³ ± b^r; square conditions mod 4 and 9 (§10) |
 | `BealBakerBound.lean` | Under Baker's conjecture every solution with exponents {3,5,19} has C^z < 10^56 (`baker_bound_3_5_19`); rad(m) ≥ 2·3·5·…·(2ω−1) (§11.3) |
 | `BealCongr.lean` | The complete list of one-variable local obstructions in the six signatures left under Baker's conjecture: 57 unconditional theorems such as `A^3 + B^4 = C^13 → C % 13 ∉ [7]`. Core Lean only (no Mathlib), proofs by `decide +kernel` (§12.2, §12.6) |
+| `BealTorsion.lean` | The X-coordinate a/b^(2m) of the Mordell point of a primitive solution is not an integer, so the point is not torsion (§13.3). Core Lean only |
 
 Hypotheses such as `RadSq` and `BakerAbc` are explicit arguments of the theorems that use them.
