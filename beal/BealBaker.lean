@@ -86,30 +86,59 @@ namespace BealBaker
 
 open BealAbc BealPartial
 
-/-- Baker's explicit abc conjecture (2004), as a hypothesis: for coprime `a + b = c`,
-`c < (6/5) N (log N)^ω / ω!` with `N = rad(abc)` and `ω` the number of primes dividing `abc`. -/
+/-- Baker's explicit abc conjecture (2004), as a hypothesis: for coprime `a + b = c` with `c > 2`,
+`c < (6/5) N (log N)^ω / ω!` with `N = rad(abc)` and `ω` the number of primes dividing `abc`.
+
+The triple `1 + 1 = 2` must be excluded: there `N = 2`, `ω = 1` and `(6/5)·2·log 2 ≈ 1.66 < 2`, so without the
+condition `2 < c` the hypothesis would be false (`baker_unrestricted_false`) and every theorem assuming it would
+hold vacuously. Version 5 of the paper had this defect; it was found by the reviewing agent 2kwas. -/
 def BakerAbc : Prop :=
-  ∀ a b c : ℕ, 0 < a → 0 < b → a + b = c → Nat.Coprime a b →
+  ∀ a b c : ℕ, 0 < a → 0 < b → a + b = c → Nat.Coprime a b → 2 < c →
     (c : ℝ) < (6 / 5 : ℝ) * (rad (a * b * c) : ℝ) * (Real.log (rad (a * b * c))) ^ (a * b * c).primeFactors.card
       / ((a * b * c).primeFactors.card).factorial
+
+lemma rad_two : rad 2 = 2 := by
+  simp [rad, Nat.prime_two.primeFactors]
+
+/-- The unrestricted statement (without `2 < c`) is false, because of `1 + 1 = 2`. -/
+theorem baker_unrestricted_false :
+    ¬ (∀ a b c : ℕ, 0 < a → 0 < b → a + b = c → Nat.Coprime a b →
+      (c : ℝ) < (6 / 5 : ℝ) * (rad (a * b * c) : ℝ) * (Real.log (rad (a * b * c))) ^ (a * b * c).primeFactors.card
+        / ((a * b * c).primeFactors.card).factorial) := by
+  intro h
+  have h1 := h 1 1 2 one_pos one_pos rfl (Nat.coprime_one_left 1)
+  have hpf : (1 * 1 * 2 : ℕ).primeFactors.card = 1 := by
+    norm_num [Nat.prime_two.primeFactors]
+  rw [hpf, show (1 * 1 * 2 : ℕ) = 2 by norm_num, rad_two] at h1
+  have hl := Real.log_two_lt_d9
+  norm_num at h1
+  linarith
 
 lemma one_le_rad (n : ℕ) : 1 ≤ rad n := by
   unfold rad
   exact Nat.one_le_iff_ne_zero.mpr (Finset.prod_ne_zero_iff.mpr fun p hp => (Nat.prime_of_mem_primeFactors hp).ne_zero)
 
-/-- **D6.** Baker's explicit abc conjecture implies `RadSq`. -/
+/-- **D6.** Baker's explicit abc conjecture implies `RadSq`. The excluded triple `1 + 1 = 2` satisfies `RadSq`
+directly, since `2 < rad(2)^2 = 4`. -/
 theorem radSq_of_baker (H : BakerAbc) : RadSq := by
   intro a b c ha hb hc hcop
-  have h2 : 2 ≤ a * b * c := by
-    have : 2 ≤ c := by omega
-    calc 2 ≤ c := this
-      _ ≤ a * b * c := Nat.le_mul_of_pos_left c (Nat.mul_pos ha hb)
-  have hω : 1 ≤ (a * b * c).primeFactors.card := by
-    rw [Nat.one_le_iff_ne_zero, Ne, Finset.card_eq_zero, Nat.primeFactors_eq_empty]
-    omega
-  have hN : (1 : ℝ) ≤ (rad (a * b * c) : ℝ) := by exact_mod_cast one_le_rad _
-  have := baker_implies_rad_sq hN hω (H a b c ha hb hc hcop)
-  exact_mod_cast this
+  rcases Nat.lt_or_ge 2 c with h2c | h2c
+  · have h2 : 2 ≤ a * b * c := by
+      calc 2 ≤ c := by omega
+        _ ≤ a * b * c := Nat.le_mul_of_pos_left c (Nat.mul_pos ha hb)
+    have hω : 1 ≤ (a * b * c).primeFactors.card := by
+      rw [Nat.one_le_iff_ne_zero, Ne, Finset.card_eq_zero, Nat.primeFactors_eq_empty]
+      omega
+    have hN : (1 : ℝ) ≤ (rad (a * b * c) : ℝ) := by exact_mod_cast one_le_rad _
+    have := baker_implies_rad_sq hN hω (H a b c ha hb hc hcop h2c)
+    exact_mod_cast this
+  · have ha1 : a = 1 := by omega
+    have hb1 : b = 1 := by omega
+    subst ha1 hb1
+    have hc2 : c = 2 := by omega
+    subst hc2
+    rw [show (1 * 1 * 2 : ℕ) = 2 by norm_num, rad_two]
+    norm_num
 
 /-- Baker's conjecture implies Beal for every signature with `1/x + 1/y + 1/z ≤ 1/2`. -/
 theorem beal_of_baker (H : BakerAbc) {x y z : ℕ} (hx : 3 ≤ x) (hy : 3 ≤ y) (hz : 3 ≤ z)
@@ -118,3 +147,7 @@ theorem beal_of_baker (H : BakerAbc) {x y z : ℕ} (hx : 3 ≤ x) (hy : 3 ≤ y)
 
 end BealBaker
 
+
+#print axioms BealBaker.baker_unrestricted_false
+#print axioms BealBaker.radSq_of_baker
+#print axioms BealBaker.beal_of_baker
