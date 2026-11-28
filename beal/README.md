@@ -13,5 +13,6 @@ Build: `lake exe cache get && lake build` (Lean and Mathlib v4.33.1).
 | `BealAbc.lean` | `abc_sharp`: (ABC)^(xyz) < (C^z)^(xy+yz+zx); under `RadSq` (c < rad(abc)²) Beal holds when 1/x+1/y+1/z ≤ 1/2 (§7) |
 | `BealBaker.lean` | Baker's explicit abc conjecture implies `RadSq`, hence Beal for 1/x+1/y+1/z ≤ 1/2 (§9.2) |
 | `BealSieve.lean` | Soundness of the residue filter of the search program; reduction of each order of (3,4,p) to a Mordell curve Y² = X³ ± b^r; square conditions mod 4 and 9 (§10) |
+| `BealBakerBound.lean` | Under Baker's conjecture every solution with exponents {3,5,19} has C^z < 10^56 (`baker_bound_3_5_19`); rad(m) ≥ 2·3·5·…·(2ω−1) (§11.3) |
 
 Hypotheses such as `RadSq` and `BakerAbc` are explicit arguments of the theorems that use them.
