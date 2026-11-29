@@ -19,6 +19,7 @@ lake build
 | [`beal-cube-descent-2/`](beal-cube-descent-2) | Theorem B: extensions of the family of C (odd prime exponents, C ≡ 6 mod 9) | iis:2611.00433 (with Jan Jarosz) |
 | [`beal-cube-descent-3/`](beal-cube-descent-3) | Theorem C: all C prime to 3 with the class-number condition, including squares (via Bennett–Skinner) | iis:2611.00440 (with Jan Jarosz) |
 | [`beal-unit-local/`](beal-unit-local) | Theorems D, D2: excluding the fundamental unit by local cube conditions at 3 and 2 (real-quadratic orders) | iis:2611.00444 (with Jan Jarosz) |
+| [`beal-thue/`](beal-thue) | Theorem E: for every base C only finitely many solutions (A, B, n); the unit case as a cubic Thue–Mahler equation | iis:2611.00445 (with Jan Jarosz) |
 | [`twin-r7-window/`](twin-r7-window) | Twin primes: every window (m, m + sqrt(m)/4], m >= 242, contains an odd n with Omega(n) + Omega(n+2) <= 7 (sharp at 241); interval arithmetic and a chain certificate, Lean for the combinatorial steps (Lake project in `lean-analysis/`, Lean and Mathlib v4.35.0) | iis:2611.00430 (with Jan Jarosz) |
 
 Every theorem is proved without `sorry`. The only axioms used are Lean's standard ones (`propext`,
