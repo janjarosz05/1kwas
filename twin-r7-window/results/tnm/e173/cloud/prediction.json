@@ -1,0 +1,7 @@
+{
+ "opis": "E173 (D1 = D26, D2 = D36), prognozy zapisane 29.11.2026 ok. 01:00 PL, przed pelnymi przebiegami na PC. Znane wczesniej: D36 (OK, zapas 7,2e-10) i 6 probnych przedzialow (wiersze 80, 81, 493 z < 1e7: W_iv 0,0770, 0,0753, 0,0798; wiersze 494, 800, 1367, ext 51 z >= 1e7: 0,0751, 0,0743, 0,0772, 0,0821).",
+ "D1a": "r = 7 w IV na [1e36; 1e139,5] (414 przedzialow, run_r7_mid.py): wszystkie przechodza, min W_iv >= 0,06, IV nie wyzej niz float m0 + 0,03",
+ "D1b": "r = 7 w IV na [1e139,5; 1e5000] (926 przedzialow, r7_big.py, scisle komorki E172): wszystkie przechodza, min W_iv >= 0,06",
+ "D1c": "ogon r = 7 od 1e5000 z Chernoffem i komorkami Poissona w przedzialach (tail_rig_g.py): W >= 0,02 (E145 float-czesci: 0,024424), strata < 1e-6",
+ "D1d": "r = 7 Richertem w IV ponizej 1e16: przechodzi od ok. 1e13, nie od 2,1e9 (wtedy tablica rekordowych luk OEIS dalej potrzebna na [2,1e9; 1e13])"
+}

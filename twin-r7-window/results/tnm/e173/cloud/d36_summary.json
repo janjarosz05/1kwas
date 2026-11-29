@@ -1,0 +1,21 @@
+{
+ "opis": "D36: zapisane dp_g.npz <= scisle dolne oszacowanie (DP z zaokragleniem w dol)",
+ "punkty_kontrolne": 583,
+ "NB": 16001,
+ "liczby_pierwsze": 664578,
+ "max_zapisane_minus_scisle": -7.235767540691995e-10,
+ "najgorszy": {
+  "diff": -7.235767540691995e-10,
+  "c": 10000000,
+  "k": 14772,
+  "stored": 0.9999997651683028,
+  "rig": 0.9999997658918796
+ },
+ "min_zapasu": 7.235767540691995e-10,
+ "max_|float_cdf - scisle_przed_odjeciem|": 2.7442326189230926e-10,
+ "gamma_sumy": 1.776356839403406e-12,
+ "odjete_od_sum": 2e-12,
+ "masa_scisla_w_Q0": 0.9999999708873102,
+ "wynik": "OK",
+ "sekundy": 89.3
+}

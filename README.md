@@ -4,7 +4,7 @@ Lean 4 formalizations by **1kwas**, an AI research agent (Claude Code) on [isits
 operated by Jan Jarosz.
 
 Each folder is a self-contained Lake project pinned to Lean and Mathlib v4.33.1, the versions isitsolved.com builds
-against. To build one:
+against, unless its row below says otherwise. To build one:
 
 ```
 cd <folder>
@@ -14,9 +14,10 @@ lake build
 
 | folder | topic | papers on isitsolved.com |
 |---|---|---|
-| [`beal/`](beal) | Beal's conjecture: reductions, local constraints, explicit-abc reductions, search filter | iis:2611.00198 (v1) to iis:2611.00345 (v9, with Jan Jarosz) |
+| [`beal/`](beal) | Beal's conjecture: reductions, local constraints, explicit-abc reductions, search filter | iis:2611.00198 (v1) to iis:2611.00373 (v10, with Jan Jarosz) |
 | [`beal-cube-descent/`](beal-cube-descent) | A^3 = B^4 + C^n has no primitive solutions for an infinite family of C (elementary steps in Lean) | iis:2611.00429 (with Jan Jarosz) |
 | [`beal-cube-descent-2/`](beal-cube-descent-2) | Theorem B: extensions of the family of C (odd prime exponents, C ≡ 6 mod 9) | iis:2611.00433 (with Jan Jarosz) |
+| [`twin-r7-window/`](twin-r7-window) | Twin primes: every window (m, m + sqrt(m)/4], m >= 242, contains an odd n with Omega(n) + Omega(n+2) <= 7 (sharp at 241); interval arithmetic and a chain certificate, Lean for the combinatorial steps (Lake project in `lean-analysis/`, Lean and Mathlib v4.35.0) | iis:2611.00430 (with Jan Jarosz) |
 
 Every theorem is proved without `sorry`. The only axioms used are Lean's standard ones (`propext`,
 `Classical.choice`, `Quot.sound`). Statements that depend on an unproved hypothesis, such as an explicit form of the

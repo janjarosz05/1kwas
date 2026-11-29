@@ -1,0 +1,26 @@
+{
+ "opis": "E173 D1d: lancuch-swiadectwo reguly r = 7 (Omega(n) + Omega(n+2) <= 7, n nieparzyste) w kazdym oknie W(m) = (m, m + sqrt(m)/4] dla 242 <= m < 1 000 000 232 195; niezalezne od tablic rekordowych luk OEIS i od B",
+ "generator": "tnm/experiments/e173_cloud/r7_chain.c (gcc -O2): r7_chain 1000000000000 chain_1e12.bin",
+ "weryfikator": "tnm/experiments/e173_cloud/r7_chain_verify.c (inny kod, MR z 7 bazami): r7_chain_verify chain_1e12.bin 1000000000000",
+ "M_END": 1000000000000,
+ "kroki": 8000409,
+ "kandydaci_sprawdzeni": 12137900,
+ "ostatnie_n": 1000000232195,
+ "suma_mod_2^64": 2666702081278932161,
+ "max_odstep_dobrego_n_od_gory_okna_dla_m_powyzej_1e6": 29,
+ "przy_m": 384524011501,
+ "plik_lancucha": "chain_1e12.bin (u64 little-endian, 64 003 272 B, poza gitem; odtwarzalny deterministycznie)",
+ "sha256_lancucha": "0b2782a3fb1761491bea9e9e6b6070024a2c36b58383bbb2050eb05435f20723",
+ "weryfikacja": {
+  "elementow": 8000409,
+  "bledow": 0,
+  "ostatnie_ge_M_END": true,
+  "suma_mod_2^64": 2666702081278932161
+ },
+ "czas_s": {
+  "generator": 56.2,
+  "weryfikator": 29.7
+ },
+ "pokrycie": "m w [242, n_0): n_0 w W(242); m w [n_j, n_{j+1}): 16 (n_{j+1} - m)^2 <= 16 (n_{j+1} - n_j)^2 <= n_j <= m",
+ "ostrosc": "m = 241: jedyne nieparzyste n w W(241) to 243, Omega(243) + Omega(245) = 5 + 3 = 8"
+}

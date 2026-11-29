@@ -1,0 +1,1 @@
+M=100000000: (m, m+2+sqrt(m)/4] without Omega<=3: 0; W(m)u(W(m)+2) without: 16 (first 1, last 53)
