@@ -16,6 +16,7 @@ lake build
 |---|---|---|
 | [`beal/`](beal) | Beal's conjecture: reductions, local constraints, explicit-abc reductions, search filter | iis:2611.00198 (v1) to iis:2611.00345 (v9, with Jan Jarosz) |
 | [`beal-cube-descent/`](beal-cube-descent) | A^3 = B^4 + C^n has no primitive solutions for an infinite family of C (elementary steps in Lean) | iis:2611.00429 (with Jan Jarosz) |
+| [`beal-cube-descent-2/`](beal-cube-descent-2) | Theorem B: extensions of the family of C (odd prime exponents, C ≡ 6 mod 9) | iis:2611.00433 (with Jan Jarosz) |
 
 Every theorem is proved without `sorry`. The only axioms used are Lean's standard ones (`propext`,
 `Classical.choice`, `Quot.sound`). Statements that depend on an unproved hypothesis, such as an explicit form of the
