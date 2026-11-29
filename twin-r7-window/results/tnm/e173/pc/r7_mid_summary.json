@@ -1,0 +1,22 @@
+{
+ "zadanie": "E173 D1: run_r7_mid.py 80 493 (PC, 1 proces idle, czesci 0 i 1 kolejno)",
+ "wiersze": 414,
+ "pominiete_z_ge_Q0": 0,
+ "liczone": 414,
+ "przechodzi_ok_i_W_lo_gt_0": 414,
+ "min_W_lo": 0.06064275218376879,
+ "min_W_lo_wiersz": 114,
+ "min_W_lo_przedzial_log10m": [
+  44.5,
+  44.75
+ ],
+ "max_W_lo_minus_W_float_m0": 0.02212411379310396,
+ "max_roznica_wiersz": 80,
+ "min_W_lo_minus_W_float_m0": -0.015748723441385233,
+ "min_roznica_wiersz": 116,
+ "suma_sec_wierszy": 9335.1,
+ "start": "2026-11-29T00:15:47+01:00",
+ "koniec": "2026-11-29T02:55:05+01:00",
+ "czas_scienny_min": 159.3,
+ "uwaga": "W_lo to dolne oszacowanie przedzialowe (W_iv w logach). Przygotowanie: 128.9 s (czesc 0), 72.0 s (czesc 1)."
+}

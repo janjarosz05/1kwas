@@ -1,0 +1,36 @@
+{
+ "zakres_log10m": [
+  139.5,
+  5000.0
+ ],
+ "n_przedzialow": 122,
+ "zle": [],
+ "wynik": "OK",
+ "W_lo_min": 0.02841114223537444,
+ "min_w": [
+  217.33645461580673,
+  223.85654825428094
+ ],
+ "min_ab": [
+  20.0,
+  4.75
+ ],
+ "pary_ab": [
+  [
+   20.0,
+   4.75
+  ],
+  [
+   22.0,
+   4.625
+  ]
+ ],
+ "max_iloraz": 1.03,
+ "sekundy": 1969.0,
+ "pliki": [
+  "results/tnm/e173/cloud/r7_big_coarse_0.json",
+  "results/tnm/e173/cloud/r7_big_coarse_1.json",
+  "results/tnm/e173/cloud/r7_big_coarse_2.json",
+  "results/tnm/e173/cloud/r7_big_coarse_3.json"
+ ]
+}

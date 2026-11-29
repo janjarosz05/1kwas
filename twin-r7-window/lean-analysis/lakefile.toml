@@ -1,0 +1,12 @@
+name = "TwinAnalysis"
+# Trimmed for this bundle: only the two files the r = 7 paper uses (Mathlib only).
+# Build: lake exe cache get && lake build TwinAnalysis.Assembly
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "TwinAnalysis"
+roots = ["TwinAnalysis.RichertWeight", "TwinAnalysis.Assembly"]

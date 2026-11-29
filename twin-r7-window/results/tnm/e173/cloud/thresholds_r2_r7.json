@@ -1,0 +1,63 @@
+{
+ "opis": "E173 / O38: progi okna M_r (najmniejsze M, od ktorego kazde W(m), m >= M, ma nieparzyste n z Omega(n)+Omega(n+2) <= r); r_chain.c wylicza wszystkie zle m < M_END (lancuch z m_{j+1} = m_j + 1 przy zlym m_j)",
+ "program": "tnm/experiments/e173_cloud/r_chain.c (gcc -O2): r_chain r 1 M_END",
+ "wiersze": {
+  "3": {
+   "M_END": 1000000000000,
+   "kroki": 8013224,
+   "zle_m": 2693,
+   "ostatnie_zle_m": 282484,
+   "prog_M_r": 282485,
+   "suma_mod_2^64": 2667708195992420315,
+   "zle_m_wg_rzedu": "1e0:9 1e1:57 1e2:307 1e3:1157 1e4:1042 1e5:121",
+   "sekundy": 492
+  },
+  "4": {
+   "M_END": 1000000000000,
+   "kroki": 8003281,
+   "zle_m": 145,
+   "ostatnie_zle_m": 3472,
+   "prog_M_r": 3473,
+   "suma_mod_2^64": 2666943046003246720,
+   "zle_m_wg_rzedu": "1e0:9 1e1:38 1e2:77 1e3:21",
+   "sekundy": 161
+  },
+  "5": {
+   "M_END": 1000000000000,
+   "kroki": 8001421,
+   "zle_m": 53,
+   "ostatnie_zle_m": 620,
+   "prog_M_r": 621,
+   "suma_mod_2^64": 2666778097814553514,
+   "zle_m_wg_rzedu": "1e0:9 1e1:30 1e2:14",
+   "sekundy": 96
+  },
+  "6": {
+   "M_END": 1000000000000,
+   "kroki": 8000811,
+   "zle_m": 41,
+   "ostatnie_zle_m": 401,
+   "prog_M_r": 402,
+   "suma_mod_2^64": 2666723968162106574,
+   "zle_m_wg_rzedu": "1e0:9 1e1:30 1e2:2",
+   "sekundy": 73
+  },
+  "7": {
+   "M_END": 10000000000,
+   "kroki": 800412,
+   "zle_m": 40,
+   "ostatnie_zle_m": 241,
+   "prog_M_r": 242,
+   "uwaga": "twierdzenie 1; do 1e12 lancuch r7_chain.c od m = 242 bez zlych m"
+  },
+  "2": {
+   "M_END": 10000000000,
+   "kroki": 1563521,
+   "zle_m": 728892,
+   "ostatnie_zle_m": 136283522,
+   "prog_M_r": 136283523,
+   "uwaga": "regula B z iis:2611.00174 (tam do 1e16 przez rekordowe luki); tu niezaleznie do 1e10",
+   "sekundy": 379
+  }
+ }
+}
